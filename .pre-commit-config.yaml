@@ -49,10 +49,10 @@ repos:
 
   - repo: local
     hooks:
-      # Type checking with mypy (strict mode)
-      - id: mypy
-        name: mypy type checking
-        entry: uv run mypy src/jxz
+      # Type checking with ty
+      - id: ty
+        name: ty type checking
+        entry: uv run ty check src/jxz
         language: system
         types: [python]
         pass_filenames: false

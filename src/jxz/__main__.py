@@ -35,7 +35,7 @@ def main() -> int:
         parser.print_help()
         return 0
 
-    return args.func(args)  # type: ignore[no-any-return]
+    return args.func(args)  # ty: ignore[unsound-return]
 
 
 if __name__ == "__main__":

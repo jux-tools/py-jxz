@@ -33,7 +33,7 @@ Single source of truth for all quality tool settings in py-jxz.
 
 | Check | Tool | Auto-fix |
 |-------|------|----------|
-| Type checking | mypy (strict) | No |
+| Type checking | ty | No |
 | Fast tests | pytest (not slow) | No |
 
 ### CI/CD
@@ -41,7 +41,7 @@ Single source of truth for all quality tool settings in py-jxz.
 | Check | Tool | Threshold |
 |-------|------|-----------|
 | Full test suite | pytest | >85% coverage |
-| Type checking | mypy | Zero errors |
+| Type checking | ty | Zero errors |
 | Linting | ruff | Zero warnings |
 
 ## Tool Versions
@@ -50,7 +50,7 @@ Single source of truth for all quality tool settings in py-jxz.
 |------|-----------------|---------|
 | Python | 3.11 | Runtime |
 | ruff | 0.4 | Linting + formatting |
-| mypy | 1.10 | Type checking |
+| ty | 1.5 | Type checking |
 | pytest | 8.0 | Testing |
 | pytest-cov | 4.0 | Coverage |
 | prek | 0.5.10 | Hook runner, reads pre-commit's configuration format |
@@ -61,7 +61,7 @@ Single source of truth for all quality tool settings in py-jxz.
 
 | File | Purpose |
 |------|---------|
-| `pyproject.toml` | ruff, mypy, pytest, coverage settings |
+| `pyproject.toml` | ruff, ty, pytest, coverage settings |
 | `.pre-commit-config.yaml` | Hook definitions and stages |
 | `scripts/check-push-refs.sh` | Push guard: only `main` and tags go to GitHub/GitLab |
 | `.editorconfig` | Editor formatting rules |

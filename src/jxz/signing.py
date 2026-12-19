@@ -10,7 +10,7 @@ import zipfile
 from typing import TYPE_CHECKING, Any, Union
 
 from lxml import etree
-from signxml import (  # type: ignore[attr-defined]
+from signxml import (
     CanonicalizationMethod,
     DigestAlgorithm,
     SignatureConfiguration,
@@ -45,7 +45,7 @@ def _detect_signature_algorithm(private_key: PrivateKey) -> Any:
         return SignatureMethod.RSA_SHA256
     if isinstance(private_key, ec.EllipticCurvePrivateKey):
         return SignatureMethod.ECDSA_SHA256
-    msg = f"Unsupported key type: {type(private_key).__name__}"  # type: ignore[unreachable]
+    msg = f"Unsupported key type: {type(private_key).__name__}"
     raise SignatureError(msg)
 
 
