@@ -79,7 +79,7 @@ uv run ruff format .
 uv run ruff check .
 
 # Type check
-uv run mypy src/jxz
+uv run ty check src/jxz
 ```
 
 ## Package Structure

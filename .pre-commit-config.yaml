@@ -1,8 +1,9 @@
-# Pre-commit configuration for py-jxz
+# Git hook configuration for py-jxz, run by prek (reads pre-commit's format)
 # Two-stage strategy: pre-commit (fast) + pre-push (thorough)
 #
-# Install: pre-commit install && pre-commit install --hook-type pre-push
-# Update:  pre-commit autoupdate
+# Install: prek install --hook-type pre-commit --hook-type pre-push
+#          then the push guard, see scripts/check-push-refs.sh
+# Update:  prek auto-update
 
 repos:
   # ==========================================================================
@@ -35,11 +36,12 @@ repos:
 
   # Python formatting and linting with ruff (fast, all-in-one)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.16.9 # same version as uv.lock
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+        types_or: [python, pyi] # not the code blocks in Markdown
 
   # ==========================================================================
   # Stage 2: Pre-push (thorough, <3 minutes)
@@ -47,10 +49,10 @@ repos:
 
   - repo: local
     hooks:
-      # Type checking with mypy (strict mode)
-      - id: mypy
-        name: mypy type checking
-        entry: uv run mypy src/jxz
+      # Type checking with ty
+      - id: ty
+        name: ty type checking
+        entry: uv run ty check src/jxz
         language: system
         types: [python]
         pass_filenames: false

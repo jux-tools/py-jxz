@@ -9,6 +9,9 @@ Date: 2026-02-12
 
 Accepted
 
+Amended 2026-12-19: **ty** replaces mypy, and **prek** replaces pre-commit. See the
+amendments to [ADR-0002](0002-adopt-development-best-practices.md).
+
 ## Context
 
 py-jxz needs to build, read, and verify `.jxz` signed containers. The technology choices must balance:

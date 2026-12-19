@@ -64,7 +64,7 @@ def load_private_key(path: str) -> PrivateKey:
     try:
         pem_data = key_path.read_bytes()
         key = load_pem_private_key(pem_data, password=None)
-        return key  # type: ignore[return-value]
+        return key  # ty: ignore[invalid-explicit-return]
     except Exception as exc:
         print(f"Error: failed to load private key: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
