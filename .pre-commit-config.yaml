@@ -36,11 +36,12 @@ repos:
 
   # Python formatting and linting with ruff (fast, all-in-one)
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.16.9 # same version as uv.lock
     hooks:
       - id: ruff
         args: [--fix]
       - id: ruff-format
+        types_or: [python, pyi] # not the code blocks in Markdown
 
   # ==========================================================================
   # Stage 2: Pre-push (thorough, <3 minutes)
