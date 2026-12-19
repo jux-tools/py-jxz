@@ -9,6 +9,17 @@ Date: 2026-02-12
 
 Accepted
 
+Amended 2026-12-19: **ty** replaces mypy as the type checker. Three ty rules that are
+off by default (`missing-type-argument`, `unsound-return`, `unused-ignore-comment`) and
+ruff's `ANN` rules keep the checks mypy made on bare generics, returned `Any`, unused
+ignore comments and missing annotations. Unreachable code and comparisons between
+unrelated types, which mypy reported, are no longer checked.
+
+Amended 2026-12-19: **prek** replaces pre-commit to run the git hooks. It reads the same
+`.pre-commit-config.yaml`, so the two stages and their checks are unchanged. The guard
+that lets only `main` and tags reach GitHub/GitLab is `scripts/check-push-refs.sh`, run
+from git's configuration.
+
 ## Context
 
 py-jxz is a format implementation library consumed by both client libraries (py-juxlib) and servers (spooky). This requires:
