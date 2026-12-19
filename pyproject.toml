@@ -50,9 +50,10 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=4.0",
     "hypothesis>=6.0",
-    "ruff>=0.4",
+    "ruff>=0.17.8",
     "ty>=1.5.0",
     "prek>=0.5.10",
+    "pip-audit>=2.7",
     "rich>=13.0",
     "lxml-stubs>=0.5",
 ]
@@ -145,6 +146,7 @@ mypy-init-return = true  # __init__ needs no return type if its arguments have t
 known-first-party = ["jxz"]
 
 [tool.ruff.format]
+exclude = ["*.md"]  # ruff would also format the code blocks in Markdown
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false

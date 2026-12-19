@@ -16,6 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The GitHub release notes include the changelog entry; until now they left it out. A release
   without an entry, or with an incomplete SBOM, stops before anything is published
 
+### Changed
+
+- Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
+  each push
+- Development: scan the whole history for secrets before each push and in CI. The CI scan looked at
+  staged changes only, so it checked nothing
+- Development: ruff 0.17.8, and the hooks run the version in `uv.lock`
+- Development: CI runs the hooks of both stages instead of repeating their commands
+
 ## [0.1.10] - 2026-12-19
 
 ### Changed
