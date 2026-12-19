@@ -1,8 +1,9 @@
-# Pre-commit configuration for py-jxz
+# Git hook configuration for py-jxz, run by prek (reads pre-commit's format)
 # Two-stage strategy: pre-commit (fast) + pre-push (thorough)
 #
-# Install: pre-commit install && pre-commit install --hook-type pre-push
-# Update:  pre-commit autoupdate
+# Install: prek install --hook-type pre-commit --hook-type pre-push
+#          then the push guard, see scripts/check-push-refs.sh
+# Update:  prek auto-update
 
 repos:
   # ==========================================================================

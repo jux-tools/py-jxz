@@ -53,7 +53,8 @@ Single source of truth for all quality tool settings in py-jxz.
 | mypy | 1.10 | Type checking |
 | pytest | 8.0 | Testing |
 | pytest-cov | 4.0 | Coverage |
-| pre-commit | 3.0 | Hook management |
+| prek | 0.5.10 | Hook runner, reads pre-commit's configuration format |
+| git | 2.54 | Runs the push guard from its configuration |
 | gitleaks | 8.21.2 | Secret detection |
 
 ## Configuration Files
@@ -62,5 +63,20 @@ Single source of truth for all quality tool settings in py-jxz.
 |------|---------|
 | `pyproject.toml` | ruff, mypy, pytest, coverage settings |
 | `.pre-commit-config.yaml` | Hook definitions and stages |
+| `scripts/check-push-refs.sh` | Push guard: only `main` and tags go to GitHub/GitLab |
 | `.editorconfig` | Editor formatting rules |
 | `.gitleaksignore` | Secret detection exceptions |
+
+## Installing the Hooks
+
+Once per clone:
+
+```bash
+prek install --hook-type pre-commit --hook-type pre-push
+git config hook.push-refs.event pre-push
+git config hook.push-refs.command scripts/check-push-refs.sh
+```
+
+The push guard lets only `main` and tags reach GitHub/GitLab. It is set in git's
+configuration (git 2.54 or later) rather than in `.pre-commit-config.yaml` because prek
+and pre-commit show a hook only the first ref of a push.
