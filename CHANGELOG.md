@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The SBOM attached to a release lists the runtime dependencies. Until now it had no components
+- The GitHub release notes include the changelog entry; until now they left it out. A release
+  without an entry, or with an incomplete SBOM, stops before anything is published
+
 ## [0.1.10] - 2026-12-19
 
 ### Changed
