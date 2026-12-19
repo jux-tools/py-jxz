@@ -53,6 +53,7 @@ dev = [
     "ruff>=0.17.8",
     "ty>=1.5.0",
     "prek>=0.5.10",
+    "rumdl>=0.4.2",
     "pip-audit>=2.7",
     "rich>=13.0",
     "lxml-stubs>=0.5",
@@ -151,6 +152,14 @@ quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
 line-ending = "auto"
+
+[tool.rumdl]
+# What breaks a page for its reader. The style rules are left off.
+enable = [
+    "MD051",  # links to a heading that does not exist
+    "MD056",  # table rows with the wrong number of cells
+    "MD057",  # relative links to a file that does not exist
+]
 
 [tool.ty.rules]
 # Off by default, and part of what mypy's strict mode checked. Missing annotations

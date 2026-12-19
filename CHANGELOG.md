@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A broken link in the security policy
 - The SBOM attached to a release lists the runtime dependencies. Until now it had no components
 - The GitHub release notes include the changelog entry; until now they left it out. A release
   without an entry, or with an incomplete SBOM, stops before anything is published
@@ -20,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
   each push
+- Development: check links and tables in the Markdown files with `rumdl`
 - Development: scan the whole history for secrets before each push and in CI. The CI scan looked at
   staged changes only, so it checked nothing
 - Development: ruff 0.17.8, and the hooks run the version in `uv.lock`

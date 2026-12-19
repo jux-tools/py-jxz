@@ -1,6 +1,6 @@
 # py-jxz
 
-Python library for building, reading, and verifying `.jxz` signed containers as specified by [jux-container-format](../jux-container-format/specs/v1/jxz-format.md).
+Python library for building, reading, and verifying `.jxz` signed containers as specified by [jux-container-format](https://github.com/jux-tools/jux-container-format/blob/main/specs/v1/jxz-format.md).
 
 ## Project Context
 
@@ -125,7 +125,7 @@ dev = [...]              # Testing and linting tools
 
 ### Project-Specific Guidance
 
-- **Source of truth**: [jux-container-format spec](../jux-container-format/specs/v1/jxz-format.md)
+- **Source of truth**: [jux-container-format spec](https://github.com/jux-tools/jux-container-format/blob/main/specs/v1/jxz-format.md)
 - **Sibling library**: py-juxlib will depend on py-jxz for container operations
 - **Server consumer**: spooky (FastAPI) uses py-jxz for verification
 - **No framework dependencies**: Library must not import pytest, requests, or pydantic

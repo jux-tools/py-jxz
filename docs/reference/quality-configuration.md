@@ -27,6 +27,7 @@ Single source of truth for all quality tool settings in py-jxz.
 | Secrets in the whole history (gitleaks) | - | Yes | Yes | Uses `.gitleaks.toml`; false positives in `.gitleaksignore` |
 | Linting (ruff check) | Yes | - | Yes | Auto-fix |
 | Formatting (ruff format) | Yes | - | Yes | Auto-fix; Python only, not the code blocks in Markdown |
+| Markdown links and tables (rumdl) | Yes | - | Yes | Links within the repository only; rules in `[tool.rumdl]` |
 | Type checking (ty) | - | Yes | Yes | Checks src/jxz; with ruff's ANN rules |
 | Known vulnerabilities (pip-audit) | - | Yes | Yes | All of `uv.lock`, through `scripts/audit-dependencies.sh` |
 | Tests, except slow and integration | - | Yes | Yes | |
@@ -51,6 +52,7 @@ rules (`S`) report only: they do not fail the build.
 | git | 2.54 | Runs the push guard from its configuration |
 | gitleaks | 8.30.1 | Secret detection; prek installs it |
 | pip-audit | 2.7 | Known vulnerabilities |
+| rumdl | 0.4.2 | Markdown links and tables |
 
 ## Configuration Files
 
