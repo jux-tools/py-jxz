@@ -68,6 +68,14 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
+      # Needs a container runtime: Apple container, podman or docker
+      - id: c4-validate
+        name: Structurizr validate (C4 model)
+        entry: scripts/check-c4.sh
+        language: system
+        files: ^docs/architecture/.*\.dsl$
+        pass_filenames: false
+        stages: [pre-commit]
 
   # ==========================================================================
   # Stage 2: Pre-push (thorough, <3 minutes)

@@ -203,7 +203,6 @@ workspace "py-jxz" "Python library for building, reading, and verifying .jxz sig
             }
         }
 
-        theme default
     }
 
     configuration {

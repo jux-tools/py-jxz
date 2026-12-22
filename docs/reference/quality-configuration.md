@@ -28,6 +28,7 @@ Single source of truth for all quality tool settings in py-jxz.
 | Linting (ruff check) | Yes | - | Yes | Auto-fix |
 | Formatting (ruff format) | Yes | - | Yes | Auto-fix; Python only, not the code blocks in Markdown |
 | Markdown links and tables (rumdl) | Yes | - | Yes | Links within the repository only; rules in `[tool.rumdl]` |
+| C4 model (Structurizr validate) | Yes | - | Yes | When a `.dsl` file changes; `scripts/check-c4.sh` needs Apple `container`, podman or docker |
 | Type checking (ty) | - | Yes | Yes | Checks src/jxz; with ruff's ANN rules |
 | Known vulnerabilities (pip-audit) | - | Yes | Yes | All of `uv.lock`, through `scripts/audit-dependencies.sh` |
 | Tests, except slow and integration | - | Yes | Yes | |
@@ -53,6 +54,7 @@ rules (`S`) report only: they do not fail the build.
 | gitleaks | 8.30.1 | Secret detection; prek installs it |
 | pip-audit | 2.7 | Known vulnerabilities |
 | rumdl | 0.4.2 | Markdown links and tables |
+| Structurizr | 2026.09.19 | C4 model validation (container image) |
 
 ## Configuration Files
 

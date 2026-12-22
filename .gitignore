@@ -144,3 +144,6 @@ Thumbs.db
 *.xml
 !tests/fixtures/*.xml
 reports/
+
+# Structurizr local viewer state
+docs/architecture/.structurizr/

@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The dependency audit checks every version in `uv.lock`, in the git hook and in the weekly
+  security workflow. It skipped the versions locked only for a Python other than the one it
+  ran on
+- The C4 model loads no theme from `static.structurizr.com`, which no longer resolves, so it
+  validates again
 - A broken link in the security policy
 - The SBOM attached to a release lists the runtime dependencies. Until now it had no components
 - The GitHub release notes include the changelog entry; until now they left it out. A release
@@ -19,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The pre-commit hook validates the C4 model with Structurizr when it changes, and CI
+  validates it on every run
 - Development: check the dependencies in `uv.lock` for known vulnerabilities with `pip-audit` before
   each push
 - Development: check links and tables in the Markdown files with `rumdl`

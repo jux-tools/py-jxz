@@ -48,11 +48,9 @@ jobs:
           uvx pip-audit --no-deps --disable-pip -r locked-requirements.txt \
             --desc --format json --output pip-audit-report.json || true
           # Run with human-readable output and fail on vulnerabilities
-          echo "Running pip-audit with vulnerability detection..."
-          uvx pip-audit --no-deps --disable-pip -r locked-requirements.txt --desc --strict || {
-            echo "::warning::pip-audit found vulnerabilities in dependencies"
-            exit 1
-          }
+          # Fail on any version uv.lock holds, with every extra and for every
+          # Python: the export above keeps only this runner's versions
+          scripts/audit-dependencies.sh
 
       - name: Run Ruff Security Rules
         run: |
