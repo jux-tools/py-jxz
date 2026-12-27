@@ -64,6 +64,13 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Building version: ${VERSION}"
 
+      # Checked before anything is published: the release notes are made from it.
+      - name: Check that the changelog has an entry for this version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          scripts/changelog-section.sh "$VERSION"
+
       - name: Build package
         run: |
           python -m build
@@ -109,26 +116,36 @@ jobs:
           # No cache in a release workflow: a poisoned cache could reach a published artifact.
           enable-cache: false
 
-      - name: Install cyclonedx-bom
+      # The locked runtime dependencies, installed: the SBOM then carries the licences
+      # and the dependency graph, which a requirements file does not have.
+      - name: Install locked runtime dependencies
         run: |
-          uv pip install --system cyclonedx-bom
+          uv sync --locked --no-dev --no-install-project --python 3.11
 
       - name: Generate SBOM (CycloneDX JSON)
         env:
           VERSION: ${{ needs.build.outputs.version }}
         run: |
-          cyclonedx-py requirements /dev/null \
+          uvx --from cyclonedx-bom cyclonedx-py environment .venv/bin/python \
             --pyproject pyproject.toml \
+            --mc-type library \
             --of JSON \
             --output-file "py-jxz-${VERSION}-sbom.cdx.json"
 
-          echo "Generated SBOM:"
-          ls -lh "py-jxz-${VERSION}-sbom.cdx.json"
-
-          # Show SBOM summary
-          echo "SBOM Components:"
-          cat "py-jxz-${VERSION}-sbom.cdx.json" | \
-            python -c "import sys, json; data=json.load(sys.stdin); print(f\"Total components: {len(data.get('components', []))}\"); [print(f\"  - {c['name']} {c.get('version', 'N/A')}\") for c in data.get('components', [])[:10]]"
+      # Releases up to 0.1.10 generated an SBOM with no components, and nothing failed.
+      - name: Check that the SBOM lists every installed dependency
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          sbom="py-jxz-${VERSION}-sbom.cdx.json"
+          jq -r '.components[] | "\(.name) \(.version)"' "$sbom"
+          listed=$(jq '.components | length' "$sbom")
+          installed=$(uv pip list --python .venv/bin/python --format json | jq length)
+          echo "SBOM components: $listed, installed packages: $installed"
+          if [ "$installed" -eq 0 ] || [ "$listed" -ne "$installed" ]; then
+            echo "::error::the SBOM does not list every installed dependency"
+            exit 1
+          fi
 
       - name: Upload SBOM artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -156,7 +173,7 @@ jobs:
 
   publish-pypi:
     name: Publish to PyPI
-    needs: [build, provenance]
+    needs: [build, sbom, provenance]  # nothing is published until the SBOM passes
     runs-on: ubuntu-latest
     environment:
       name: pypi
@@ -240,10 +257,7 @@ jobs:
         run: |
           VERSION_NUM="${VERSION#v}"
 
-          # Extract changelog section for this version
-          awk "/## \[${VERSION_NUM}\]/,/## \[/" CHANGELOG.md | \
-            sed '$d' | \
-            tail -n +2 > release_notes.md
+          scripts/changelog-section.sh "$VERSION_NUM" > release_notes.md
 
           # Add SLSA verification and SBOM instructions
           cat >> release_notes.md <<'RELEASE_EOF'
@@ -258,8 +272,12 @@ jobs:
 
           ### Software Bill of Materials (SBOM)
 
-          This release includes a CycloneDX SBOM listing all dependencies.
+          `py-jxz-${VERSION_NUM}-sbom.cdx.json` is a CycloneDX SBOM of the runtime
+          dependencies, at the versions this release was tested with.
           RELEASE_EOF
+
+          # The quoted heredoc keeps the backticks literal, and the variable with them.
+          sed -i -e "s/\${VERSION_NUM}/${VERSION_NUM}/g" release_notes.md
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@a06a81a03ee405af7f2048a818ed3f03bbf83c7b # v2
@@ -275,7 +293,7 @@ jobs:
             dist/*.intoto.jsonl
             dist/*.cdx.json
             dist/checksums.txt
-          fail_on_unmatched_files: false
+          fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Georges Martin <jrjsmrtn@gmail.com>
+# SPDX-License-Identifier: Apache-2.0
+
+# gitleaks' default rules, named here so that the history scan gives the same result
+# everywhere, whatever GITLEAKS_CONFIG says. Known false positives: .gitleaksignore
+[extend]
+useDefault = true

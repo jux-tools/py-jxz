@@ -33,15 +33,6 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --all-extras
 
-      - name: Run linting
-        run: uv run ruff check .
-
-      - name: Run formatting check
-        run: uv run ruff format --check .
-
-      - name: Run type checking
-        run: uv run ty check src/jxz
-
       - name: Run tests with coverage
         run: |
           uv run pytest --cov=jxz --cov-report=xml --cov-report=term-missing
@@ -61,6 +52,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0  # the secret scan reads the whole history
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -71,6 +63,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --all-extras
 
-      - name: Run prek
-        run: |
-          uv run prek run --all-files
+      # The same hooks as on a developer's machine, both stages
+      - name: Run the pre-commit hooks
+        run: uv run prek run --all-files --show-diff-on-failure
+
+      - name: Run the pre-push hooks
+        run: uv run prek run --all-files --hook-stage pre-push

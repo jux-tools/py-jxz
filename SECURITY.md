@@ -23,12 +23,6 @@
 | **Medium** | Information disclosure, DoS | 60 days |
 | **Low** | Minor security issues | Next release |
 
-## Full Security Policy
-
-For complete security policy, vulnerability disclosure process, security guarantees, and best practices:
-
-**See**: [docs/security/SECURITY.md](docs/security/SECURITY.md)
-
 ## Supported Versions
 
 | Version | Supported          | Status            |

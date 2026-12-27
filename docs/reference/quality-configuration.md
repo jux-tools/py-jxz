@@ -19,43 +19,42 @@ Single source of truth for all quality tool settings in py-jxz.
 
 ## Quality Checks by Stage
 
-### Pre-commit (<30 seconds)
+| Check | Pre-commit | Pre-push | CI | Notes |
+|-------|------------|----------|----|-------|
+| File hygiene | Yes | Yes | Yes | Whitespace, final newline, YAML/JSON/TOML syntax, merge markers, files over 1 MB, symlinks, case conflicts |
+| Private keys (detect-private-key) | Yes | Yes | Yes | |
+| Secrets in the staged changes (gitleaks) | Yes | - | - | Uses `GITLEAKS_CONFIG` if it is set |
+| Secrets in the whole history (gitleaks) | - | Yes | Yes | Uses `.gitleaks.toml`; false positives in `.gitleaksignore` |
+| Linting (ruff check) | Yes | - | Yes | Auto-fix |
+| Formatting (ruff format) | Yes | - | Yes | Auto-fix; Python only, not the code blocks in Markdown |
+| Markdown links and tables (rumdl) | Yes | - | Yes | Links within the repository only; rules in `[tool.rumdl]` |
+| C4 model (Structurizr validate) | Yes | - | Yes | When a `.dsl` file changes; `scripts/check-c4.sh` needs Apple `container`, podman or docker |
+| Type checking (ty) | - | Yes | Yes | Checks src/jxz; with ruff's ANN rules |
+| Known vulnerabilities (pip-audit) | - | Yes | Yes | All of `uv.lock`, through `scripts/audit-dependencies.sh` |
+| Tests, except slow and integration | - | Yes | Yes | |
+| All tests | - | - | Yes | On Python 3.11, 3.12 and 3.13 |
+| Coverage of at least 85% | - | - | Yes | Fails the test job |
 
-| Check | Tool | Auto-fix |
-|-------|------|----------|
-| Trailing whitespace | pre-commit-hooks | Yes |
-| File hygiene | pre-commit-hooks | Yes |
-| Secret detection | gitleaks | No (block) |
-| Linting | ruff check | Yes |
-| Formatting | ruff format | Yes |
-
-### Pre-push (<3 minutes)
-
-| Check | Tool | Auto-fix |
-|-------|------|----------|
-| Type checking | ty | No |
-| Fast tests | pytest (not slow) | No |
-
-### CI/CD
-
-| Check | Tool | Threshold |
-|-------|------|-----------|
-| Full test suite | pytest | >85% coverage |
-| Type checking | ty | Zero errors |
-| Linting | ruff | Zero warnings |
+CI runs the hooks themselves, both stages, in the Code Quality job of
+`.github/workflows/test.yml`, so a check added to `.pre-commit-config.yaml` also runs there.
+`.github/workflows/security.yml` adds Trivy, and repeats pip-audit every week. Its ruff security
+rules (`S`) report only: they do not fail the build.
 
 ## Tool Versions
 
 | Tool | Minimum Version | Purpose |
 |------|-----------------|---------|
 | Python | 3.11 | Runtime |
-| ruff | 0.4 | Linting + formatting |
+| ruff | 0.17.8 | Linting and formatting; hooks and CI use the version in `uv.lock` |
 | ty | 1.5 | Type checking |
 | pytest | 8.0 | Testing |
 | pytest-cov | 4.0 | Coverage |
 | prek | 0.5.10 | Hook runner, reads pre-commit's configuration format |
 | git | 2.54 | Runs the push guard from its configuration |
-| gitleaks | 8.21.2 | Secret detection |
+| gitleaks | 8.30.1 | Secret detection; prek installs it |
+| pip-audit | 2.7 | Known vulnerabilities |
+| rumdl | 0.4.2 | Markdown links and tables |
+| Structurizr | 2026.09.19 | C4 model validation (container image) |
 
 ## Configuration Files
 
@@ -65,6 +64,8 @@ Single source of truth for all quality tool settings in py-jxz.
 | `.pre-commit-config.yaml` | Hook definitions and stages |
 | `scripts/check-push-refs.sh` | Push guard: only `main` and tags go to GitHub/GitLab |
 | `.editorconfig` | Editor formatting rules |
+| `.gitleaks.toml` | Rules for the history scan |
+| `scripts/audit-dependencies.sh` | Dependency audit, run by the pre-push hook |
 | `.gitleaksignore` | Secret detection exceptions |
 
 ## Installing the Hooks
